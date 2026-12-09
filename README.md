@@ -1,0 +1,51 @@
+# Intent Drift
+
+**A continuity layer for AI-assisted work that helps users notice Human Drift.**
+
+## The problem: Human Drift
+
+During long conversations with an AI or large language model, users can gradually move away from their original objective. The AI may retain the context and each suggestion may be reasonable, yet the user keeps accepting additional features, refinements, and integrations. Hours later, the original deliverable may still be unfinished.
+
+This is **Human Drift**. It is different from AI hallucination and AI context drift: the model can remember the original goal while the user's attention, decisions, and work trajectory gradually move elsewhere.
+
+## The approach
+
+Intent Drift is a lightweight continuity layer—implemented first as a conversational skill, with a browser extension as a possible later integration. It keeps the user's original objective available as a reference and periodically prompts a deliberate reflection.
+
+A checkpoint follows this sequence:
+
+1. Pause the conversational flow.
+2. Present a small puzzle as a brief attention reset.
+3. Ask the user to recall the original objective.
+4. Ask what has actually been completed and what comes next.
+5. Help the user review recent topics and distinguish objective-advancing work from side paths, without judging either.
+6. Let the user choose to continue, revise the objective, park ideas, or wrap up.
+
+Intent Drift does not restrict exploration, impose prompt limits, punish changes of direction, or decide the user's priorities. It makes unintentional deviation visible so the user can choose deliberately.
+
+## Continuity offloading
+
+The user should not have to keep the original objective continuously in working memory. Intent Drift maintains a compact reference to the objective, success criteria, progress, revisions, and parked ideas, then brings that reference back at suitable checkpoints.
+
+## Current status
+
+The current behavioural specification is **Intent Drift Skill v0.3**. See [SKILL.md](SKILL.md).
+
+The skill can pause its own response after a checkpoint becomes due, but a normal prompt-based skill cannot physically intercept a message before it is submitted to the AI. Pre-submission interception requires a browser extension or host-level integration and is not part of the skill's capability.
+
+## MVP principles
+
+- The user owns the objective and all direction changes.
+- New ideas are not inherently drift.
+- Do not label a topic as a side path without asking the user.
+- Keep state compact; do not duplicate or retain full conversation transcripts.
+- Be transparent when the count or session state is uncertain.
+- Prefer a small, reliable checkpoint flow over dashboards, scoring, or project-management features.
+
+## Repository contents
+
+- `SKILL.md` — conversational behaviour specification and MVP acceptance scenarios.
+
+## License
+
+To be decided.
