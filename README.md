@@ -42,11 +42,23 @@ The skill can pause its own response after a checkpoint becomes due, but a norma
 - Be transparent when the count or session state is uncertain.
 - Prefer a small, reliable checkpoint flow over dashboards, scoring, or project-management features.
 
+## Installation
+
+Intent Drift works with Claude, Claude Code, ChatGPT and Codex, Gemini, and any tool that accepts custom instructions. See [docs/install.md](docs/install.md) for the steps for each one.
+
+## Customizing
+
+A skill is plain text, so you can change your own copy. Add your own rules at the end of your copy of `SKILL.md`, for example a different default checkpoint interval or your own puzzles in `references/puzzles.md`. Keep changes in a separate section so you can tell them apart from the original and update later. Customizations should keep the core principles above: the user owns the objective, and nothing is labelled as a side path without asking.
+
+Have an idea or feedback? Open an issue on this repository.
+
 ## Repository contents
 
 - `skills/intent-drift/SKILL.md` — conversational behaviour specification and MVP acceptance scenarios.
 - `skills/intent-drift/references/puzzles.md` — puzzle bank used by the checkpoint.
+- `docs/install.md` — installation steps for each platform.
+- `LICENSE` — MIT license.
 
 ## License
 
-To be decided.
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Prudhvi Krishna Dupakuntla.
