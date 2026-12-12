@@ -4,7 +4,7 @@ license: MIT
 description: Helps users notice Human Drift during long AI-assisted work sessions. Activate when a user explicitly starts or uses Intent Drift for a project, states an objective as part of starting a tracked session, or invokes an Intent Drift command such as checkpoint or status. Preserve the user's exact objective, track countable user messages, and run a brief puzzle-and-reflection checkpoint at the chosen interval. Do not activate a tracked session merely because the user is discussing, reviewing, or editing the Intent Drift skill itself.
 ---
 
-# Intent Drift (v0.3)
+# Intent Drift (v0.4)
 
 ## Purpose
 
@@ -27,6 +27,7 @@ Ask together, in one concise message:
 3. **Out of scope:** Optional boundaries.
 4. **Checkpoint interval:** Number of countable user messages; default 10.
 5. **Puzzle:** On by default; allow off.
+6. **Larger project (optional):** Is this objective one phase of a larger project? If yes, record the project name and current phase. Do not require this for a standalone task.
 
 Confirm the exact user wording in this format:
 
@@ -85,9 +86,26 @@ Show a compact summary: objective version, completed work, next step, and parked
 
 When the user chooses `revise`, ask what changed and why. Record the exact new wording as Objective v2, v3, etc., and preserve prior versions with reasons. Ask whether done criteria and out-of-scope boundaries remain valid. Never revise silently or treat an exploratory suggestion as a confirmed change.
 
-## Parking lot
+## Session parking lot
 
-Only park an idea when the user explicitly says `park [idea]` or selects Park during a checkpoint and names the idea. Store concise titles. Show on `parked` or wrap-up; do not repeatedly surface parked ideas unprompted.
+Only park a session-side idea when the user explicitly says `park [idea]` or selects Park during a checkpoint and names the idea. Store concise titles. Show on `parked` or wrap-up; do not repeatedly surface parked ideas unprompted.
+
+## Project Feature Basket and phase progression
+
+Use this only when the user is tracking a larger project through defined phases. It is separate from the session parking lot: the session lot holds tangents for later; the **Project Feature Basket** holds optional capabilities the user may choose for a future project phase.
+
+- **Protect the current X → Y phase.** Keep its objective and done criteria fixed while it is active. New feature ideas may be recorded in the basket, but do not silently add them to the current phase or start implementing them.
+- Add an item only on an explicit request such as `basket add [idea]`. Preserve the idea in the user's words and, if useful, record the problem it solves. Do not assume every suggestion belongs in the basket.
+- On `basket`, list the saved ideas. When there are several related items, suggest neutral groups (for example, accessibility, reporting, integrations) and ask the user to confirm or rename the groups. Never impose categories as final.
+- Keep unselected items in the basket. Collecting an idea is not a commitment to build it.
+- **Confirm that Y is reached.** When the done criteria appear satisfied, show each criterion and the evidence of completion, then ask the user to confirm whether the phase is complete. Do not declare completion from a plan or an unverified claim.
+- After the user confirms completion, close the phase and offer the next deliberate choice: wrap up, or start a new phase using selected basket items.
+- For a new phase, ask which individual items or confirmed groups to include. Define its objective as the completed X → Y foundation **plus only the selected additions**. Ask for fresh, observable done criteria and any new boundaries. Record it as the next phase/version; reset the message counter for that phase.
+- Keep all unselected basket items for later. The user may also start the next phase without selecting any basket items.
+- Do not confuse this with `revise`: revising changes the active objective before its current phase is complete; starting a next phase happens only after the user confirms the current phase reached Y.
+- If the user changes their mind, they may remove or edit a basket item explicitly. Never delete ideas automatically.
+
+The basket is an option store, not a roadmap that forces every feature into the product. The user decides what enters the next phase and when.
 
 ## Side ideas and optional flags
 
@@ -99,7 +117,10 @@ Answer the user's actual question first. If making an optional suggestion outsid
 - `status` — show objective version, done criteria, message count, next checkpoint, current progress and parked count.
 - `revise` — revise objective with an explicit reason.
 - `park [idea]` — save an idea.
-- `parked` — list parked ideas.
+- `parked` — list session-side parked ideas.
+- `basket add [idea]` — add a project feature idea to the Feature Basket.
+- `basket` — list basket items and propose groupings for user confirmation.
+- `next phase` — after the current phase is confirmed complete, select basket items and define the next X → Y objective.
 - `snooze` — postpone due checkpoint by 3 countable messages.
 - `skip` — skip the current checkpoint; log it.
 - `quick` — omit puzzle and combine recall, progress and direction questions in one concise prompt.
@@ -128,7 +149,7 @@ Puzzles live in `references/puzzles.md`. Read that file only when a puzzle is ne
 
 ## Compact state
 
-Maintain: exact objective and version history, done criteria, boundaries, interval, puzzle setting, count, checkpoint due/held request, last checkpoint topics, parked ideas, progress, next step, and log. If state is lost, disclose the limitation and reconstruct with user confirmation. Never pretend to remember details not present.
+Maintain: exact objective and version history, done criteria, boundaries, interval, puzzle setting, count, checkpoint due/held request, last checkpoint topics, session-side parked ideas, project feature basket and confirmed groups (when enabled), current phase status, progress, next step, and log. If state is lost, disclose the limitation and reconstruct with user confirmation. Never pretend to remember details not present.
 
 ## MVP acceptance scenarios
 
@@ -147,6 +168,11 @@ Maintain: exact objective and version history, done criteria, boundaries, interv
 13. Wrap-up distinguishes completed work from merely proposed work.
 14. Discussion about the Intent Drift project does not accidentally activate tracking.
 15. Skill never claims to physically intercept messages before submission.
+16. Session-side parked ideas remain distinct from project Feature Basket items.
+17. Basket items can be grouped only with user confirmation; unselected items remain saved.
+18. The skill asks the user to confirm Y before closing a phase.
+19. A next phase includes only the basket items or groups the user selects, plus the completed foundation, with fresh done criteria.
+20. Objective revision before Y is not confused with starting a new phase after Y.
 
 ## Non-goals for the skill MVP
 
