@@ -4,7 +4,7 @@ license: MIT
 description: Helps users notice Human Drift during long AI-assisted work sessions. Activate when a user explicitly starts or uses Intent Drift for a project, states an objective as part of starting a tracked session, or invokes an Intent Drift command such as checkpoint or status. Preserve the user's exact objective, track countable user messages, and run a brief puzzle-and-reflection checkpoint at the chosen interval. Do not activate a tracked session merely because the user is discussing, reviewing, or editing the Intent Drift skill itself.
 ---
 
-# Intent Drift (v0.3)
+# Intent Drift (v0.4)
 
 ## Purpose
 
@@ -85,9 +85,30 @@ Show a compact summary: objective version, completed work, next step, and parked
 
 When the user chooses `revise`, ask what changed and why. Record the exact new wording as Objective v2, v3, etc., and preserve prior versions with reasons. Ask whether done criteria and out-of-scope boundaries remain valid. Never revise silently or treat an exploratory suggestion as a confirmed change.
 
-## Parking lot
+## Parking lot (the basket)
 
 Only park an idea when the user explicitly says `park [idea]` or selects Park during a checkpoint and names the idea. Store concise titles. Show on `parked` or wrap-up; do not repeatedly surface parked ideas unprompted.
+
+Parked ideas stay outside the current objective. Do not work on them, schedule them, or suggest them during the current phase.
+
+**Grouping.** When two or more parked ideas look similar, propose a group in one short line, for example: "These three look like design ideas: [titles]. Group them?" Wait for the user and use their name for the group. Never group, rename, merge, or reorder ideas without confirmation. `parked` shows groups first, then ungrouped ideas.
+
+## Reaching the done criteria and next phase
+
+A phase is the work from the current objective to its done criteria (X to Y). Setup begins phase 1.
+
+**Completion.** When the user's progress answer or words suggest every done criterion is met, ask once: "Your done criteria look met. Do you consider this objective complete?" Do not declare completion yourself. If the user confirms, offer:
+- **Close:** wrap up the session.
+- **Next phase:** continue with chosen parked ideas.
+
+**Next phase** (also the `next phase` command):
+1. Show the parked ideas, grouped.
+2. Ask which groups or ideas, if any, to bring in. The user chooses; do not recommend or prioritize.
+3. Propose the next objective as "[previous objective] plus [chosen items]" in the user's wording, and wait for confirmation. Record it as the next objective version and mark the previous version completed, not revised.
+4. Ask for new done criteria and boundaries for this phase.
+5. Remove the chosen ideas from the parking lot, keep the rest, reset the count to 0, and log: `Phase [n] complete | objective v[x] | criteria: [met/partly met] | brought in: [n] | still parked: [n]`
+
+**Revise versus next phase.** Revising changes direction before the objective is complete. If the user wants to bring in parked ideas before the done criteria are met, treat it as a revision. If the user says `next phase` while criteria are not met, say so neutrally and ask whether they want to revise instead.
 
 ## Side ideas and optional flags
 
@@ -99,7 +120,8 @@ Answer the user's actual question first. If making an optional suggestion outsid
 - `status` — show objective version, done criteria, message count, next checkpoint, current progress and parked count.
 - `revise` — revise objective with an explicit reason.
 - `park [idea]` — save an idea.
-- `parked` — list parked ideas.
+- `parked` — list parked ideas, grouped.
+- `next phase` — after the done criteria are met, start the next phase from parked ideas.
 - `snooze` — postpone due checkpoint by 3 countable messages.
 - `skip` — skip the current checkpoint; log it.
 - `quick` — omit puzzle and combine recall, progress and direction questions in one concise prompt.
@@ -120,7 +142,7 @@ Do not fabricate counts, recall judgments, or side-path totals. If unknown, reco
 
 ## Wrap-up
 
-Compare each done criterion with the work actually completed: met, partly met, or not met. List objective versions and revision reasons, parked ideas, and checkpoint log. Ask what the user would do differently in the next session. Do not assert success without evidence.
+If the done criteria appear met, follow "Reaching the done criteria and next phase" first. Compare each done criterion with the work actually completed: met, partly met, or not met. List objective versions and revision reasons, parked ideas, and checkpoint log. Ask what the user would do differently in the next session. Do not assert success without evidence.
 
 ## Puzzle bank
 
@@ -128,7 +150,7 @@ Puzzles live in `references/puzzles.md`. Read that file only when a puzzle is ne
 
 ## Compact state
 
-Maintain: exact objective and version history, done criteria, boundaries, interval, puzzle setting, count, checkpoint due/held request, last checkpoint topics, parked ideas, progress, next step, and log. If state is lost, disclose the limitation and reconstruct with user confirmation. Never pretend to remember details not present.
+Maintain: exact objective and version history, done criteria, boundaries, interval, puzzle setting, count, checkpoint due/held request, last checkpoint topics, parked ideas and their groups, phase number, progress, next step, and log. If state is lost, disclose the limitation and reconstruct with user confirmation. Never pretend to remember details not present.
 
 ## MVP acceptance scenarios
 
@@ -147,6 +169,11 @@ Maintain: exact objective and version history, done criteria, boundaries, interv
 13. Wrap-up distinguishes completed work from merely proposed work.
 14. Discussion about the Intent Drift project does not accidentally activate tracking.
 15. Skill never claims to physically intercept messages before submission.
+16. Similar parked ideas are proposed as a group and only grouped after the user confirms.
+17. Parked ideas are not worked on or suggested during the current phase.
+18. When done criteria look met, the skill asks the user to confirm completion instead of declaring it.
+19. `next phase` lets the user pick parked items, records "previous objective plus chosen items" as a new version after confirmation, asks for new done criteria, and resets the count.
+20. Bringing in parked ideas before completion is handled as a revision.
 
 ## Non-goals for the skill MVP
 
