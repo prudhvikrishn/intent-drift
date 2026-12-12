@@ -29,7 +29,7 @@ The user should not have to keep the original objective continuously in working 
 
 ## Current status
 
-The current behavioural specification is **Intent Drift Skill v0.3**. See [SKILL.md](SKILL.md).
+The current behavioural specification is **Intent Drift Skill v0.3**. See [skills/intent-drift/SKILL.md](skills/intent-drift/SKILL.md).
 
 The skill can pause its own response after a checkpoint becomes due, but a normal prompt-based skill cannot physically intercept a message before it is submitted to the AI. Pre-submission interception requires a browser extension or host-level integration and is not part of the skill's capability.
 
@@ -44,7 +44,8 @@ The skill can pause its own response after a checkpoint becomes due, but a norma
 
 ## Repository contents
 
-- `SKILL.md` — conversational behaviour specification and MVP acceptance scenarios.
+- `skills/intent-drift/SKILL.md` — conversational behaviour specification and MVP acceptance scenarios.
+- `skills/intent-drift/references/puzzles.md` — puzzle bank used by the checkpoint.
 
 ## License
 
