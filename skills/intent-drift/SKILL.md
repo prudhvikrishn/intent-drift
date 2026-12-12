@@ -1,5 +1,6 @@
 ---
 name: intent-drift
+license: MIT
 description: Helps users notice Human Drift during long AI-assisted work sessions. Activate when a user explicitly starts or uses Intent Drift for a project, states an objective as part of starting a tracked session, or invokes an Intent Drift command such as checkpoint or status. Preserve the user's exact objective, track countable user messages, and run a brief puzzle-and-reflection checkpoint at the chosen interval. Do not activate a tracked session merely because the user is discussing, reviewing, or editing the Intent Drift skill itself.
 ---
 
