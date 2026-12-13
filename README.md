@@ -29,7 +29,7 @@ The user should not have to keep the original objective continuously in working 
 
 ## Current status
 
-The current behavioural specification is **Intent Drift Skill v0.4**. See [skills/intent-drift/SKILL.md](skills/intent-drift/SKILL.md).
+The current behavioural specification is **Intent Drift Skill v0.5**. See [skills/intent-drift/SKILL.md](skills/intent-drift/SKILL.md).
 
 The skill can pause its own response after a checkpoint becomes due, but a normal prompt-based skill cannot physically intercept a message before it is submitted to the AI. Pre-submission interception requires a browser extension or host-level integration and is not part of the skill's capability.
 
@@ -50,13 +50,25 @@ Intent Drift works with Claude, Claude Code, ChatGPT and Codex, Gemini, and any 
 
 A skill is plain text, so you can change your own copy. Add your own rules at the end of your copy of `SKILL.md`, for example a different default checkpoint interval or your own puzzles in `references/puzzles.md`. Keep changes in a separate section so you can tell them apart from the original and update later. Customizations should keep the core principles above: the user owns the objective, and nothing is labelled as a side path without asking.
 
-Have an idea or feedback? Open an issue on this repository.
+Have an idea or feedback? Open an issue from a template. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Roadmap, testing and contributing
+
+- The plan is in [ROADMAP.md](ROADMAP.md): finish the skill first, then build a browser extension that can block a message before it is sent.
+- The skill is tested by hand with the scenarios in [tests/scenarios.md](tests/scenarios.md).
+- Changes to the skill need test results from two platforms. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Repository contents
 
-- `skills/intent-drift/SKILL.md` — conversational behaviour specification and MVP acceptance scenarios.
+- `skills/intent-drift/SKILL.md` — the conversational behaviour specification.
 - `skills/intent-drift/references/puzzles.md` — puzzle bank used by the checkpoint.
+- `skills/intent-drift-help/SKILL.md` — optional one-shot command reference.
+- `tests/` — scenario script for testing the skill by hand, and a results format.
+- `examples/` — an illustrative example session.
 - `docs/install.md` — installation steps for each platform.
+- `scripts/check_help_sync.py` — checks that the help skill lists every command.
+- `ROADMAP.md`, `CONTRIBUTING.md`, `CHANGELOG.md` — plans, how to contribute, version history.
+- `.github/` — issue templates and the CI check.
 - `LICENSE` — MIT license.
 
 ## License

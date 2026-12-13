@@ -1,0 +1,38 @@
+name: Skill change
+description: Propose a change to how the skill behaves
+title: "[Skill] "
+labels: ["basket", "skill"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Skill changes need evidence from a real session. Describe what happened; please do not paste private conversation content.
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What should the skill do differently?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What happened in a real session that led to this?
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where did you see it?
+      options:
+        - Claude
+        - Claude Code
+        - ChatGPT
+        - Codex
+        - Gemini
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: wording
+    attributes:
+      label: Suggested wording (optional)
