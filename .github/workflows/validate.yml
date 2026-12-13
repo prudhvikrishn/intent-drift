@@ -1,0 +1,23 @@
+name: Validate skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install skills-ref==0.1.1
+      - name: Validate every skill
+        run: |
+          for d in skills/*/; do
+            agentskills validate "$d"
+          done
+      - name: Check that the help skill lists every command
+        run: python scripts/check_help_sync.py
