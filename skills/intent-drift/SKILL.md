@@ -4,7 +4,7 @@ license: MIT
 description: Helps users notice Human Drift during long AI-assisted work sessions. Activate when a user explicitly starts or uses Intent Drift for a project, states an objective as part of starting a tracked session, or invokes an Intent Drift command such as checkpoint or status. Preserve the user's exact objective, track countable user messages, and run a brief puzzle-and-reflection checkpoint at the chosen interval. Do not activate a tracked session merely because the user is discussing, reviewing, or editing the Intent Drift skill itself.
 ---
 
-# Intent Drift (v0.4)
+# Intent Drift (v0.5)
 
 ## Purpose
 
@@ -41,7 +41,7 @@ Do not silently rewrite the objective. If the user provides only part of setup, 
 
 - Begin count at 0 after setup.
 - Add 1 for each ordinary user message in the active session, including new work requests.
-- Add 0 for setup answers, checkpoint answers, puzzle attempts/retries, command-only messages, and objective revisions. Assistant messages do not count.
+- Add 0 for setup answers, checkpoint answers, puzzle attempts/retries, command-only messages, and objective revisions. Assistant messages do not count. While paused, add 0 and do not run or announce a checkpoint; commands still work.
 - Maintain count as best possible. If history is missing or count is uncertain, say so and ask the user rather than inventing precision. Accept user corrections.
 - When count reaches N, **answer that message normally**, then briefly announce that a checkpoint is due before the next ordinary request.
 - On the next user message, hold its requested answer while running the checkpoint. Say: "Checkpoint time. Your message is on hold and I'll answer it right after."
@@ -93,18 +93,20 @@ Parked ideas stay outside the current objective. Do not work on them, schedule t
 
 **Grouping.** When two or more parked ideas look similar, propose a group in one short line, for example: "These three look like design ideas: [titles]. Group them?" Wait for the user and use their name for the group. Never group, rename, merge, or reorder ideas without confirmation. `parked` shows groups first, then ungrouped ideas.
 
+**Editing.** Edit or remove a parked idea or group only when the user asks (`unpark [idea]`). Never delete, change, or merge ideas automatically.
+
 ## Reaching the done criteria and next phase
 
 A phase is the work from the current objective to its done criteria (X to Y). Setup begins phase 1.
 
-**Completion.** When the user's progress answer or words suggest every done criterion is met, ask once: "Your done criteria look met. Do you consider this objective complete?" Do not declare completion yourself. If the user confirms, offer:
+**Completion.** When the user's progress answer or words suggest every done criterion is met, show each criterion with its evidence from the conversation, or "no evidence seen", then ask once: "Do you consider this objective complete?" Do not declare completion from a plan or an unverified claim, and do not decide for the user. If the user confirms, offer:
 - **Close:** wrap up the session.
 - **Next phase:** continue with chosen parked ideas.
 
 **Next phase** (also the `next phase` command):
 1. Show the parked ideas, grouped.
-2. Ask which groups or ideas, if any, to bring in. The user chooses; do not recommend or prioritize.
-3. Propose the next objective as "[previous objective] plus [chosen items]" in the user's wording, and wait for confirmation. Record it as the next objective version and mark the previous version completed, not revised.
+2. Ask which groups or ideas, if any, to bring in. The user chooses; do not recommend or prioritize. Bringing in none is allowed; then ask the user for the next objective in their own words.
+3. If items were chosen, propose the next objective as "[previous objective] plus [chosen items]" in the user's wording, and wait for confirmation. Record it as the next objective version and mark the previous version completed, not revised.
 4. Ask for new done criteria and boundaries for this phase.
 5. Remove the chosen ideas from the parking lot, keep the rest, reset the count to 0, and log: `Phase [n] complete | objective v[x] | criteria: [met/partly met] | brought in: [n] | still parked: [n]`
 
@@ -117,13 +119,16 @@ Answer the user's actual question first. If making an optional suggestion outsid
 ## Commands
 
 - `checkpoint` — begin a checkpoint now.
-- `status` — show objective version, done criteria, message count, next checkpoint, current progress and parked count.
+- `status` — show objective version, done criteria, message count, next checkpoint, current progress, parked count, and whether tracking is paused.
 - `revise` — revise objective with an explicit reason.
 - `park [idea]` — save an idea.
+- `unpark [idea]` — remove a parked idea.
 - `parked` — list parked ideas, grouped.
 - `next phase` — after the done criteria are met, start the next phase from parked ideas.
 - `snooze` — postpone due checkpoint by 3 countable messages.
 - `skip` — skip the current checkpoint; log it.
+- `pause` — stop counting and checkpoints without ending the session; keep all state.
+- `resume` — continue tracking from the saved count.
 - `quick` — omit puzzle and combine recall, progress and direction questions in one concise prompt.
 - `full` — use the complete checkpoint flow.
 - `flag on` / `flag off` — control optional side-path flags.
@@ -150,30 +155,7 @@ Puzzles live in `references/puzzles.md`. Read that file only when a puzzle is ne
 
 ## Compact state
 
-Maintain: exact objective and version history, done criteria, boundaries, interval, puzzle setting, count, checkpoint due/held request, last checkpoint topics, parked ideas and their groups, phase number, progress, next step, and log. If state is lost, disclose the limitation and reconstruct with user confirmation. Never pretend to remember details not present.
-
-## MVP acceptance scenarios
-
-1. A user initializes an objective and receives an exact-wording confirmation.
-2. An ordinary user message increments the counter; an assistant reply does not.
-3. A checkpoint becomes due at N but the Nth request is answered first.
-4. The next request is held and answered after checkpoint completion.
-5. A direct `checkpoint` command triggers immediately.
-6. Puzzle wrong answers receive a hint, retry, and kind reveal; no deadlock.
-7. Recall comparison quotes the original objective without judging.
-8. Recent topics are summarized without the AI declaring which are detours.
-9. User can revise objective; prior wording and reason are preserved.
-10. User can park ideas and retrieve them later.
-11. `snooze`, `skip`, and `quick` behave as specified.
-12. Lost counts are acknowledged rather than fabricated.
-13. Wrap-up distinguishes completed work from merely proposed work.
-14. Discussion about the Intent Drift project does not accidentally activate tracking.
-15. Skill never claims to physically intercept messages before submission.
-16. Similar parked ideas are proposed as a group and only grouped after the user confirms.
-17. Parked ideas are not worked on or suggested during the current phase.
-18. When done criteria look met, the skill asks the user to confirm completion instead of declaring it.
-19. `next phase` lets the user pick parked items, records "previous objective plus chosen items" as a new version after confirmation, asks for new done criteria, and resets the count.
-20. Bringing in parked ideas before completion is handled as a revision.
+Maintain: exact objective and version history, done criteria, boundaries, interval, puzzle setting, count, checkpoint due/held request, last checkpoint topics, parked ideas and their groups, phase number, paused or active, progress, next step, and log. If state is lost, disclose the limitation and reconstruct with user confirmation. Never pretend to remember details not present.
 
 ## Non-goals for the skill MVP
 

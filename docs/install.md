@@ -2,6 +2,8 @@
 
 Intent Drift is a skill: a folder named `intent-drift` containing `SKILL.md` and a `references/` folder. Get it by cloning this repository or downloading it from GitHub, then use the folder `skills/intent-drift`.
 
+There is also an optional one-shot help skill in `skills/intent-drift-help`. Install it the same way if you want a command reference inside your AI tool.
+
 How you add it depends on the platform. The steps below come from each platform's own documentation as of December 2026. Platforms change their menus, so check the linked help page if a step does not match.
 
 ## Claude (claude.ai)

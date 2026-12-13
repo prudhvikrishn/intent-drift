@@ -1,0 +1,40 @@
+name: Feedback
+description: Tell us how using Intent Drift went
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Short and honest is best. Please do not paste private conversation content.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where did you use it?
+      options:
+        - Claude
+        - Claude Code
+        - ChatGPT
+        - Codex
+        - Gemini
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try?
+    validations:
+      required: true
+  - type: textarea
+    id: felt
+    attributes:
+      label: What was useful, and what was annoying?
+  - type: dropdown
+    id: keep
+    attributes:
+      label: Would you keep using it?
+      options:
+        - "Yes"
+        - Maybe
+        - "No"
